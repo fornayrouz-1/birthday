@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>For Nayrouz ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --pink:#e7b8c9;
+ --rose:#c77e9e;
+ --plum:#72516f;
+ --cream:#fff7f3;
+ --red:#e60035;
+}
+
+* {
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body {
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ color:#493344;
+ background:var(--cream);
+ overflow:hidden;
+}
+
+button {font-family:inherit;cursor:pointer}
+
+#app {
+ min-height:100svh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 10% 10%,#f2d3df,transparent 48%),
+ radial-gradient(ellipse at 90% 90%,#e3d1eb,transparent 45%),
+ #fff7f3;
+}
+
+.screen {
+ position:absolute;
+ inset:0;
+ min-height:100svh;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:65px 22px 35px;
+ text-align:center;
+ overflow-y:auto;
+ opacity:0;
+}
+
+.screen.active {
+ display:flex;
+ animation:screenIn .65s ease forwards;
+}
+
+@keyframes screenIn {
+ from {opacity:0;transform:translateY(18px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.content {
+ width:100%;
+ max-width:520px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+}
+
+.eyebrow {
+ font-size:11px;
+ letter-spacing:3px;
+ color:#a4778e;
+ direction:ltr;
+ margin-bottom:20px;
+}
+
+h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,14vw,85px);
+ line-height:1.1;
+ direction:ltr;
+ background:linear-gradient(120deg,#81516f,#d18da9,#9c79b0);
+ -webkit-background-clip:text;
+ color:transparent;
+ margin-bottom:16px;
+}
+
+h2 {
+ color:#80576f;
+ font-size:25px;
+ font-weight:700;
+}
+
+p {
+ color:#806c7b;
+ line-height:2.1;
+ font-size:15px;
+}
+
+.btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:52px;
+ width:min(100%,260px);
+ padding:12px 22px;
+ border:0;
+ border-radius:50px;
+ color:white;
+ background:linear-gradient(110deg,#bd829e,#80618e);
+ box-shadow:0 10px 28px #986b8930;
+ font-size:14px;
+ font-weight:600;
+ transition:.25s;
+}
+
+.btn:active {transform:scale(.96)}
+
+.btn.secondary {
+ color:#8c617a;
+ background:#ffffffa8;
+ border:1px solid #e8ceda;
+ box-shadow:none;
+}
+
+.actions {
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:12px;
+ margin-top:25px;
+ width:100%;
+}
+
+.progress {
+ position:fixed;
+ top:calc(20px + env(safe-area-inset-top));
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ gap:7px;
+ z-index:5;
+}
+
+.dot {
+ width:15px;
+ height:4px;
+ border-radius:10px;
+ background:#d9c5d0;
+ transition:.3s;
+}
+
+.dot.on {
+ background:#a96e8b;
+ width:25px;
+}
+
+.decor {
+ position:absolute;
+ border-radius:50%;
+ pointer-events:none;
+ filter:blur(1px);
+ opacity:.55;
+}
+
+.d1 {
+ width:150px;height:150px;
+ background:#e6b5ca;
+ top:8%;left:-75px;
+}
+
+.d2 {
+ width:190px;height:190px;
+ background:#d4b6df;
+ bottom:4%;right:-95px;
+}
+
+.d3 {
+ width:65px;height:65px;
+ background:#e9d1a7;
+ top:22%;right:9%;
+}
+
+.glass {
+ padding:25px 19px;
+ border:1px solid #ffffffd9;
+ background:#ffffff83;
+ border-radius:25px;
+ box-shadow:0 15px 45px #855c7415;
+ backdrop-filter:blur(12px);
+}
+
+.big-number {
+ font-family:'Playfair Display',serif;
+ font-size:65px;
+ color:#bd829e;
+ direction:ltr;
+}
+
+.secret-text {
+ display:none;
+ animation:reveal 1s ease both;
+}
+
+.secret-text.show {display:block}
+
+@keyframes reveal {
+ from {opacity:0;transform:translateY(20px);filter:blur(5px)}
+ to {opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+/* LOCK PAGE */
+
+.lock-content {
+ max-width:420px;
+}
+
+.lock-title {
+ font-size:clamp(35px,10vw,48px);
+ margin:0 0 8px;
+}
+
+.subtitle {
+ font-size:14px;
+ color:#806c7b;
+ margin-bottom:30px;
+}
+
+.lock-container {
+ height:155px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ margin-bottom:15px;
+}
+
+.lock {
+ width:115px;
+ height:100px;
+ background:linear-gradient(145deg,#d69ab3,#a96e8b);
+ border-radius:22px;
+ position:relative;
+ box-shadow:0 15px 35px #986b8940,inset 0 3px 8px #ffffff55;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ transition:1s;
+}
+
+.lock::before {
+ content:"";
+ position:absolute;
+ width:52px;
+ height:65px;
+ border:11px solid #a96e8b;
+ border-bottom:0;
+ border-radius:35px 35px 0 0;
+ top:-58px;
+ left:50%;
+ transform:translateX(-50%);
+ transition:1s;
+ transform-origin:bottom;
+}
+
+.lock::after {
+ content:"";
+ position:absolute;
+ width:15px;
+ height:15px;
+ border-radius:50%;
+ background:#fff7f3;
+ top:35px;
+}
+
+.lock-icon {
+ font-size:35px;
+ color:white;
+ z-index:2;
+ margin-top:22px;
+}
+
+.lock.open {
+ background:linear-gradient(145deg,#e9b8ca,#c77e9e);
+ transform:scale(1.08);
+}
+
+.lock.open::before {
+ transform:translateX(-50%) rotate(-35deg);
+ top:-65px;
+ left:65%;
+}
+
+.lock.open .lock-icon,
+.lock.open::after {opacity:0}
+
+.lock-glow {
+ position:absolute;
+ width:155px;
+ height:155px;
+ border-radius:50%;
+ background:#e7b8c940;
+ filter:blur(25px);
+ z-index:-1;
+}
+
+.picker-title {
+ font-size:13px;
+ color:#98788b;
+ margin-bottom:13px;
+}
+
+.pickers {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ direction:ltr;
+}
+
+.picker {
+ width:100px;
+ height:115px;
+ border-radius:18px;
+ background:#ffffffa8;
+ border:1px solid #e8ceda;
+ box-shadow:0 10px 25px #855c7410;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.picker-label {
+ font-size:10px;
+ color:#ad879b;
+ letter-spacing:2px;
+}
+
+.picker select {
+ appearance:none;
+ -webkit-appearance:none;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:#80576f;
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:600;
+ text-align:center;
+ text-align-last:center;
+ width:100%;
+ height:65px;
+}
+
+.picker select option {
+ color:#72516f;
+ background:#fff7f3;
+}
+
+.divider {
+ width:35px;
+ height:1px;
+ background:#dfbfd0;
+ margin:20px auto;
+}
+
+.message {
+ min-height:25px;
+ font-size:13px;
+ color:#a4778e;
+ margin-top:15px;
+}
+
+.unlock-btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:min(100%,260px);
+ min-height:53px;
+ padding:12px 22px;
+ border:0;
+ border-radius:50px;
+ color:white;
+ background:linear-gradient(110deg,#bd829e,#80618e);
+ box-shadow:0 10px 28px #986b8930;
+ font-size:14px;
+ font-weight:700;
+ margin-top:12px;
+}
+
+.error {
+ color:#d45a7a;
+ animation:shake .35s;
+}
+
+@keyframes shake {
+ 0%,100% {transform:translateX(0)}
+ 25% {transform:translateX(7px)}
+ 50% {transform:translateX(-7px)}
+ 75% {transform:translateX(5px)}
+}
+
+/* SUCCESS */
+
+.success-screen {
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 10% 10%,#f2d3df,transparent 48%),
+ radial-gradient(ellipse at 90% 90%,#e3d1eb,transparent 45%),
+ #fff7f3;
+ z-index:10;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ opacity:0;
+ visibility:hidden;
+ transition:1s;
+}
+
+.success-screen.show {
+ opacity:1;
+ visibility:visible;
+}
+
+.success-heart {
+ font-size:75px;
+ animation:heartbeat 1.2s infinite;
+}
+
+.success-screen h2 {
+ font-family:'Playfair Display',serif;
+ font-size:40px;
+ color:#b77b98;
+ direction:ltr;
+}
+
+@keyframes heartbeat {
+ 0%,100% {transform:scale(1)}
+ 50% {transform:scale(1.15)}
+}
+
+/* FINAL PAGE */
+
+#heartCanvas {
+ width:min(88vw,350px);
+ height:min(88vw,350px);
+ display:block;
+ margin:5px auto;
+}
+
+.heart-title {
+ font-family:'Playfair Display',serif;
+ color:#e60035;
+ direction:ltr;
+ font-size:30px;
+}
+
+.date {
+ font-family:'Playfair Display',serif;
+ font-size:32px;
+ color:#c62845;
+ direction:ltr;
+ margin-top:25px;
+}
+
+.final-message {
+ background:#ffffff8a;
+ border:1px solid #ffffff;
+ border-radius:22px;
+ padding:20px 17px;
+ margin-top:20px;
+}
+
+.final-message p {
+ font-size:14px;
+ line-height:2.2;
+ margin-bottom:0;
+}
+
+#celebration {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+}
+
+@media(max-height:700px) {
+ .screen {padding-top:55px;padding-bottom:20px}
+ h1 {font-size:55px}
+ .glass {padding:17px}
+ p {font-size:13px;line-height:1.9}
+ #heartCanvas {width:min(75vw,270px);height:min(75vw,270px)}
+ .lock-container {height:125px}
+ .subtitle {margin-bottom:15px}
+ .picker {height:100px}
+ .divider {margin:12px auto}
+}
+
+@media(min-width:700px) {
+ .screen {padding-left:35px;padding-right:35px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<canvas id="celebration"></canvas>
+
+<div class="decor d1"></div>
+<div class="decor d2"></div>
+<div class="decor d3"></div>
+
+<div class="progress" id="progress"></div>
+
+<!-- SCREEN 1: LOCK -->
+
+<section class="screen active" data-screen="0">
+<div class="content lock-content">
+
+<div class="eyebrow">A LITTLE SECRET · JUST FOR YOU</div>
+
+<h1 class="lock-title">UNLOCK MY HEART</h1>
+
+<div class="subtitle">
+ 
+</div>
+
+<div class="lock-container">
+<div class="lock-glow"></div>
+<div class="lock" id="lock">
+<span class="lock-icon">♥️</span>
+</div>
+</div>
+
+<div class="picker-title">
+اكتبي تاريخ اول يوم اتكلمنا فيه 
+</div>
+
+<div class="pickers">
+
+<div class="picker">
+<div class="picker-label">DAY</div>
+<select id="day">
+<script>
+for(let i=1;i<=31;i++){
+document.write(`<option value="${i}">${String(i).padStart(2,'0')}</option>`);
+}
+</script>
+</select>
+</div>
+
+<div class="picker">
+<div class="picker-label">MONTH</div>
+<select id="month">
+<option value="1">Jan</option>
+<option value="2">Feb</option>
+<option value="3">Mar</option>
+<option value="4">Apr</option>
+<option value="5">May</option>
+<option value="6">Jun</option>
+<option value="7">Jul</option>
+<option value="8">Aug</option>
+<option value="9">Sep</option>
+<option value="10">Oct</option>
+<option value="11">Nov</option>
+<option value="12">Dec</option>
+</select>
+</div>
+
+<div class="picker">
+<div class="picker-label">YEAR</div>
+<select id="year">
+<script>
+for(let i=2024;i<=2030;i++){
+document.write(`<option value="${i}">${i}</option>`);
+}
+</script>
+</select>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="message" id="message">
+Every heart has a secret key... ♥️
+</div>
+
+<button class="unlock-btn" onclick="checkDate()">
+افتحي القفل ❤️
+</button>
+
+</div>
+</section>
+
+<!-- SCREEN 2: WELCOME -->
+
+<section class="screen" data-screen="1">
+<div class="content">
+
+<div class="eyebrow">A SPECIAL DAY · JUST FOR YOU</div>
+
+<h1>NAYROUZTY</h1>
+
+<h2>في يوم مميز لشخص مميز ❤️</h2>
+
+<p>
+عملتلك حاجة صغيرة، بس أتمنى تكون ذكرى حلوة ليكي.
+</p>
+
+<div class="actions">
+<button class="btn" onclick="nextScreen()">
+دوسي عليااا ❤️
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- SCREEN 3: BIRTHDAY -->
+
+<section class="screen" data-screen="2">
+<div class="content">
+
+<div class="eyebrow">TODAY IS YOUR DAY</div>
+
+<div class="big-number">01</div>
+
+<h2>Happy Birthday, NAYROUZ!</h2>
+
+<p>
+كل سنة وإنتِ طيبة يا نيروز،
+ويا رب السنة الجديدة من عمرك تكون مليانة
+ضحك ونجاح وراحة بال وحاجات حلوة كتير.
+<br><br>
+أتمنى كل حاجة نفسك فيها تبقى حقيقة،
+وكل يوم في حياتك يكون أجمل من اللي قبله.
+</p>
+
+<div class="actions">
+<button class="btn" onclick="nextScreen()">
+يلااا الي بعدو يا نونتيي ❤️
+</button>
+<button class="btn secondary" onclick="prevScreen()">رجوع</button>
+</div>
+
+</div>
+</section>
+
+<!-- SCREEN 4: SPECIAL WORDS -->
+
+<section class="screen" data-screen="3">
+<div class="content">
+
+<div class="eyebrow">A FEW WORDS FOR YOU</div>
+
+<h2>عارفة إنتِ مميزة ليه؟</h2>
+
+<div class="glass">
+
+<p>
+عشان في أشخاص الكلام معاهم بيكون سهل،
+والوقت معاهم بيعدي بسرعة،
+والابتسامة بتيجي من غير تفكير.
+</p>
+
+<p>
+عشان التفاصيل الصغيرة معاكي ليها طعم مختلف،
+وعشان وجودك بيضيف حاجة حلوة لليوم.
+</p>
+
+<p>
+أتمنى تفضلي دايماً بنفس روحك الحلوة،
+وتفضلي محاطة بكل الناس اللي بيحبوكي ويقدروكي.
+</p>
+
+</div>
+
+<div class="actions">
+<button class="btn" onclick="nextScreen()">في حاجة كمان...</button>
+<button class="btn secondary" onclick="prevScreen()">رجوع</button>
+</div>
+
+</div>
+</section>
+
+<!-- SCREEN 5: PRIVATE MESSAGE -->
+
+<section class="screen" data-screen="4">
+<div class="content">
+
+<div class="eyebrow">A PRIVATE MESSAGE</div>
+
+<h2>في رسالة ليكي لوحدك...</h2>
+
+<p>مش عايز الكلام ده يعدي من غير ما تقريه.</p>
+
+<div class="glass">
+
+<div style="font-size:34px;color:#bd829e">✉</div>
+
+<p>في كلام مش بيتقال لأي حد...</p>
+
+<button class="btn" id="secretBtn" onclick="openSecret()">
+Open My Private Message ♥️
+</button>
+
+<div class="secret-text" id="secretMessage">
+
+<div style="font-size:25px;margin-top:25px;color:#b77b98">
+يا نيروز ❤️
+</div>
+
+<p>
+احنا اه ما نعرفش بعض من بدري،
+بس بجد الكلام معاكي تحفة وخلاني حاسس
+إني عارفك من بدري.
+<br><br>
+وبتمنى ليكي كل حاجة حلوة،
+ونكون كويسين مع بعض دايماً.
+<br><br>
+يمكن دي رسالة بسيطة، بس حبيت أقولك
+إن وجودك وكلامك بقوا حاجة حلوة في يومي،
+وأتمنى الأيام الجاية تكون أحلى لينا.
+<br><br>
+كل سنة وإنتِ طيبة يا نيروز ❤️
+</p>
+
+<button class="btn" onclick="nextScreen()">
+آخر حاجة ليكي ❤️
+</button>
+
+</div>
+</div>
+
+<div class="actions">
+<button class="btn secondary" onclick="prevScreen()">رجوع</button>
+</div>
+
+</div>
+</section>
+
+<!-- SCREEN 6: FINAL SURPRISE -->
+
+<section class="screen" data-screen="5" id="finalScreen">
+<div class="content">
+
+<div class="eyebrow">A SPECIAL DATE · FOREVER</div>
+
+<h2>And one last thing...</h2>
+
+<p>في حاجة أخيرة عايز أقولها ليكي ❤️</p>
+
+<canvas id="heartCanvas" width="700" height="700"></canvas>
+
+<div class="heart-title">LOVE YOU ❤️</div>
+
+<div class="date">12-12-2012</div>
+
+<h2 style="font-size:21px;margin-top:12px">
+تاريخ مميز لشخص مميز ❤️
+</h2>
+
+<div class="final-message">
+
+<p>
+عايز أقولك شكراً على وجودك في حياتي،
+وشكراً على كل ضحكة وكل كلمة حلوة
+وكل لحظة بتخليني مبسوط وأنا بتكلم معاكي.
+<br><br>
+يمكن إحنا لسه منعرفش بعض من زمان،
+بس بجد وجودك فرق معايا،
+وبقيتي من الحاجات الحلوة اللي بتحصل في يومي.
+<br><br>
+أتمنى دايماً أشوفك مبسوطة،
+وتفضلي تضحكي الضحكة الحلوة بتاعتك،
+ويا رب الأيام الجاية تشيلنا ذكريات أحلى وأحلى.
+<br><br>
+وخلي التاريخ ده دايماً فاكرينه،
+عشان هو يوم مميز لشخص مميز زيك.
+<br><br>
+كل الحب ليكي يا نيروز ❤️
+</p>
+
+</div>
+
+<div class="actions">
+<button class="btn" onclick="restart()">
+يلا بينا تاني 
+</button>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- UNLOCKED OVERLAY -->
+
+<div class="success-screen" id="success">
+
+<div class="success-heart">❤️</div>
+
+<h2>UNLOCKED!</h2>
+
+<p>
+طبعا انا مغششك التاريخ اصلا 
+<br>
+دلوقتي اقدر اقول يا رب الفكره تعجبك 
+</p>
+
+<button class="unlock-btn" onclick="continueNext()">
+كملي يا نونتي ❤️
+</button>
+
+</div>
+
+<script>
+
+let current = 0;
+
+const screens = [...document.querySelectorAll('.screen')];
+
+const progress = document.getElementById('progress');
+
+screens.forEach((_,i)=>{
+const dot = document.createElement('div');
+dot.className = 'dot' + (i===0 ? ' on' : '');
+progress.appendChild(dot);
+});
+
+// NAVIGATION
+
+function showScreen(n){
+
+screens[current].classList.remove('active');
+
+current = n;
+
+void screens[current].offsetWidth;
+
+screens[current].classList.add('active');
+
+[...progress.children].forEach((d,i)=>{
+d.classList.toggle('on',i===current);
+});
+
+if(current===5){
+startHeart();
+}
+
+}
+
+function nextScreen(){
+if(current<screens.length-1){
+showScreen(current+1);
+}
+}
+
+function prevScreen(){
+if(current>0){
+showScreen(current-1);
+}
+}
+
+// DATE LOCK
+
+let unlocked = false;
+
+function checkDate(){
+
+if(unlocked) return;
+
+const day = Number(document.getElementById('day').value);
+const month = Number(document.getElementById('month').value);
+const year = Number(document.getElementById('year').value);
+
+const message = document.getElementById('message');
+const lock = document.getElementById('lock');
+
+if(day===7 && month===12 && year===2026){
+
+unlocked = true;
+
+message.textContent = "You found the secret key! ❤️";
+message.style.color = "#b77b98";
+
+lock.classList.add('open');
+
+setTimeout(()=>{
+document.getElementById('success').classList.add('show');
+},900);
+
+}else{
+
+message.textContent = "مش ده التاريخ الصح، جربي تاني يا نيروز ♥️";
+
+message.classList.remove('error');
+
+void message.offsetWidth;
+
+message.classList.add('error');
+
+lock.style.transform = "translateX(5px)";
+
+setTimeout(()=>{
+lock.style.transform = "";
+},300);
+
+}
+
+}
+
+// CONTINUE AFTER UNLOCK
+
+function continueNext(){
+
+document.getElementById('success').classList.remove('show');
+
+showScreen(1);
+
+}
+
+// PRIVATE MESSAGE
+
+function openSecret(){
+
+const msg = document.getElementById('secretMessage');
+
+msg.classList.add('show');
+
+document.getElementById('secretBtn').style.display='none';
+
+}
+
+// HEART ANIMATION
+
+let heartFrame = null;
+let heartProgress = 0;
+let heartStarted = false;
+
+function startHeart(){
+
+if(heartStarted) return;
+
+heartStarted = true;
+heartProgress = 0;
+
+drawHeart();
+
+}
+
+function drawHeart(){
+
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+
+const W = 700;
+const H = 700;
+
+ctx.clearRect(0,0,W,H);
+
+const points = [];
+
+for(let t=0;t<Math.PI*2;t+=0.013){
+
+const x = 16*Math.pow(Math.sin(t),3);
+
+const y = 13*Math.cos(t)
+-5*Math.cos(2*t)
+-2*Math.cos(3*t)
+-Math.cos(4*t);
+
+points.push({
+x:350+x*17,
+y:345-y*17
+});
+
+}
+
+const colors = [
+'#ff1744',
+'#e60026',
+'#c9184a',
+'#ff4d6d'
+];
+
+const phrase = 'LOVE YOU';
+
+const visible = Math.min(
+points.length,
+Math.floor(heartProgress)
+);
+
+ctx.save();
+
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.font = 'bold 19px Arial';
+
+for(let i=0;i<visible;i++){
+
+const p = points[i];
+
+ctx.fillStyle = colors[i%colors.length];
+
+ctx.fillText(phrase,p.x,p.y);
+
+}
+
+ctx.restore();
+
+if(heartProgress<points.length){
+
+heartProgress+=5;
+
+heartFrame=requestAnimationFrame(drawHeart);
+
+}else{
+
+celebrate();
+
+}
+
+}
+
+// CELEBRATION
+
+function celebrate(){
+
+const canvas = document.getElementById('celebration');
+const ctx = canvas.getContext('2d');
+
+const dpr = window.devicePixelRatio||1;
+
+canvas.width = innerWidth*dpr;
+canvas.height = innerHeight*dpr;
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+let particles = [];
+
+const colors = [
+'#c77e9e',
+'#e4b8c9',
+'#c5a477',
+'#a888b5',
+'#ff1744'
+];
+
+for(let i=0;i<75;i++){
+
+particles.push({
+
+x:Math.random()*innerWidth,
+y:-Math.random()*innerHeight,
+speed:1+Math.random()*2,
+size:2+Math.random()*4,
+color:colors[i%colors.length],
+rotation:Math.random()*6
+
+});
+
+}
+
+let frame = 0;
+
+function animate(){
+
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+particles.forEach(p=>{
+
+p.y+=p.speed;
+p.rotation+=0.03;
+
+ctx.save();
+
+ctx.translate(p.x,p.y);
+ctx.rotate(p.rotation);
+ctx.fillStyle=p.color;
+
+ctx.fillRect(
+-p.size,
+-p.size,
+p.size*2,
+p.size*2
+);
+
+ctx.restore();
+
+});
+
+particles=particles.filter(p=>p.y<innerHeight+10);
+
+frame++;
+
+if(frame<170 && particles.length){
+
+requestAnimationFrame(animate);
+
+}else{
+
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+}
+
+}
+
+animate();
+
+}
+
+// RESTART
+
+function restart(){
+
+heartStarted = false;
+heartProgress = 0;
+
+if(heartFrame){
+cancelAnimationFrame(heartFrame);
+}
+
+document.getElementById('secretMessage').classList.remove('show');
+document.getElementById('secretBtn').style.display='inline-flex';
+
+document.getElementById('success').classList.remove('show');
+
+document.getElementById('lock').classList.remove('open');
+
+document.getElementById('message').textContent =
+"Every heart has a secret key... ♥️";
+
+unlocked = false;
+
+showScreen(0);
+
+}
+
+// RESIZE
+
+window.addEventListener('resize',()=>{
+
+const canvas = document.getElementById('celebration');
+
+const dpr = window.devicePixelRatio||1;
+
+canvas.width = innerWidth*dpr;
+canvas.height = innerHeight*dpr;
+
+});
+
+</script>
+
+</body>
+</html>
